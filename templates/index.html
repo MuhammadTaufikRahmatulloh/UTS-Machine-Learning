@@ -1,0 +1,174 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <title>Prediksi Pembatalan Hotel</title>
+
+    <!-- Bootstrap -->
+    <link rel="stylesheet"
+          href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css">
+
+    <!-- Icons -->
+    <link rel="stylesheet"
+          href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+    <!-- Inline CSS -->
+    <style>
+
+        body {
+            background: linear-gradient(135deg, #111827, #374151, #4e4376);
+            background-size: 200% 200%;
+            animation: gradientMove 12s ease infinite;
+            font-family: 'Poppins', sans-serif;
+        }
+
+        @keyframes gradientMove {
+            0% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+            100% { background-position: 0% 50%; }
+        }
+
+        .glass-card {
+            background: rgba(255, 255, 255, 0.10);
+            backdrop-filter: blur(18px);
+            border-radius: 18px;
+            border: 1px solid rgba(255,255,255,0.25);
+            box-shadow: 0 10px 25px rgba(0,0,0,0.3);
+        }
+
+        .title-shadow {
+            text-shadow: 0 3px 8px rgba(0,0,0,0.6);
+        }
+
+        .section-title {
+            border-bottom: 1px solid rgba(255,255,255,0.25);
+            padding-bottom: 12px;
+            margin-bottom: 25px;
+        }
+
+        .form-label {
+            color: #e5e5e5;
+            font-weight: 500;
+        }
+
+        .elegant-btn {
+            font-size: 1.2rem;
+            border-radius: 14px;
+            font-weight: 600;
+            transition: all 0.25s ease;
+        }
+
+        .elegant-btn:hover {
+            transform: translateY(-3px);
+            box-shadow: 0px 10px 30px rgba(0,0,0,0.4);
+        }
+
+        .chart-img {
+            border-radius: 14px;
+            box-shadow: 0px 10px 25px rgba(0,0,0,0.4);
+            border: 2px solid rgba(255,255,255,0.35);
+            transition: transform 0.3s ease;
+        }
+
+        .chart-img:hover {
+            transform: scale(1.03);
+        }
+
+    </style>
+
+</head>
+<body>
+
+<div class="container mt-5 mb-5">
+
+    <h1 class="text-center mb-5 fw-bold text-white title-shadow">
+        <i class="fa-solid fa-hotel"></i> Prediksi Pembatalan Hotel
+    </h1>
+
+    <!-- FORM INPUT -->
+    <div class="glass-card p-4 mb-5">
+
+        <h3 class="text-white fw-bold section-title">
+            <i class="fa-solid fa-edit"></i> Masukkan Data Pemesanan
+        </h3>
+
+        <form method="POST">
+
+            <label class="form-label">Waktu Pemesanan (Lead Time)</label>
+            <input type="number" name="lead_time" class="form-control form-control-lg mb-3" required>
+
+            <label class="form-label">Lama Menginap Akhir Pekan</label>
+            <input type="number" name="weekend" class="form-control form-control-lg mb-3" required>
+
+            <label class="form-label">Lama Menginap Hari Kerja</label>
+            <input type="number" name="week_nights" class="form-control form-control-lg mb-3" required>
+
+            <label class="form-label">Jumlah Dewasa</label>
+            <input type="number" name="adults" class="form-control form-control-lg mb-3" required>
+
+            <label class="form-label">Jumlah Anak</label>
+            <input type="number" name="children" class="form-control form-control-lg mb-3" required>
+
+            <label class="form-label">Jenis Paket Makan</label>
+            <select name="meal" class="form-control form-control-lg mb-4" required>
+                <option value="BB">Bed & Breakfast (BB)</option>
+                <option value="FB">Full Board (FB)</option>
+                <option value="HB">Half Board (HB)</option>
+                <option value="SC">Self Catering (SC)</option>
+                <option value="Undefined">Tidak Ada</option>
+            </select>
+
+            <button class="btn btn-success btn-lg w-100 elegant-btn">
+                <i class="fa-solid fa-magnifying-glass-chart"></i> Prediksi Sekarang
+            </button>
+
+        </form>
+
+        {% if prediction %}
+        <div class="alert alert-info mt-4 text-center fs-5 fw-semibold">
+            {{ prediction }}
+        </div>
+        {% endif %}
+
+    </div>
+    
+    <!-- VISUALISASI -->
+    <div class="glass-card p-4">
+
+        <h3 class="text-white fw-bold section-title text-center">
+            <i class="fa-solid fa-chart-pie"></i> Visualisasi Model Prediksi
+        </h3>
+
+        <div class="row">
+
+            <div class="col-md-6 mb-4 text-center">
+                <h6 class="text-white fw-semibold mb-3">Confusion Matrix</h6>
+                <img src="{{ url_for('static', filename='img/output.png') }}"
+                     class="img-fluid chart-img" alt="Confusion Matrix">
+            </div>
+
+            <div class="col-md-6 mb-4 text-center">
+                <h6 class="text-white fw-semibold mb-3">Kurva ROC</h6>
+                <img src="{{ url_for('static', filename='img/roc.png') }}"
+                     class="img-fluid chart-img" alt="Kurva ROC">
+            </div>
+
+            <div class="col-md-6 mb-4 text-center">
+                <h6 class="text-white fw-semibold mb-3">Precision - Recall</h6>
+                <img src="{{ url_for('static', filename='img/Prc.png') }}"
+                     class="img-fluid chart-img" alt="Precision Recall">
+            </div>
+
+            <div class="col-md-6 mb-4 text-center">
+                <h6 class="text-white fw-semibold mb-3">Distribusi Pembatalan</h6>
+                <img src="{{ url_for('static', filename='img/donut.png') }}"
+                     class="img-fluid chart-img" alt="Diagram Donut">
+            </div>
+
+        </div>
+    </div>
+
+</div>
+
+</body>
+</html>

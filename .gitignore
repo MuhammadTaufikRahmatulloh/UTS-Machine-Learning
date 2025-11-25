@@ -1,0 +1,15 @@
+venv/
+.venv/
+ENV/
+env/
+*.pyc
+__pycache__/
+.DS_Store
+.idea/
+.vscode/
+.pytest_cache/
+.ipynb_checkpoints/
+instance/
+.env
+*.log
+
