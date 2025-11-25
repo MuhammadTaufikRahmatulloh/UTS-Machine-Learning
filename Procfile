@@ -1,2 +1,2 @@
-web: gunicorn app:app
+web: sh scripts/start.sh
 
